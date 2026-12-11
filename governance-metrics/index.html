@@ -54,18 +54,18 @@
   <section class="glance" aria-labelledby="glance-title">
     <h2 id="glance-title" data-en="At a glance" data-es="En resumen">At a glance</h2>
     <dl>
-      <div><dt data-en="What" data-es="Qué">What</dt>
-        <dd data-en="A Power BI report that turns a data catalog's governance state into a readiness tier per table, with the evidence one click away."
-            data-es="Un reporte de Power BI que convierte el estado de gobernanza de un catálogo de datos en un nivel de preparación por tabla, con la evidencia a un clic.">A Power BI report that turns a data catalog's governance state into a readiness tier per table, with the evidence one click away.</dd></div>
-      <div><dt data-en="Built on" data-es="Sobre qué">Built on</dt>
-        <dd data-en="The <a href='https://github.com/luispsalas/governed-data-platform'>Governed Data Platform</a>, a governed Databricks Unity Catalog with synthetic data: 10 tables and views, a 21-check state suite and 11 designed constraints."
-            data-es="La <a href='https://github.com/luispsalas/governed-data-platform'>Governed Data Platform</a>, un Unity Catalog de Databricks gobernado con datos sintéticos: 10 tablas y vistas, una batería de 21 controles de estado y 11 restricciones diseñadas.">The <a href="https://github.com/luispsalas/governed-data-platform">Governed Data Platform</a>, a governed Databricks Unity Catalog with synthetic data: 10 tables and views, a 21-check state suite and 11 designed constraints.</dd></div>
-      <div><dt data-en="Proof" data-es="Prueba">Proof</dt>
-        <dd data-en="Every score in Power BI matches an independent Python reference, 25 of 25, and the measures react to three governance faults seeded on purpose and then reversed."
-            data-es="Cada puntaje en Power BI coincide con una referencia independiente en Python, 25 de 25, y las medidas reaccionan a tres fallas de gobernanza introducidas a propósito y luego revertidas.">Every score in Power BI matches an independent Python reference, 25 of 25, and the measures react to three governance faults seeded on purpose and then reversed.</dd></div>
-      <div><dt data-en="Built with" data-es="Con qué">Built with</dt>
-        <dd data-en="Power BI in the browser (semantic model, 25 DAX measures, drill-through), SQL on Databricks, Python for the reference result."
-            data-es="Power BI en el navegador (modelo semántico, 25 medidas DAX, obtención de detalles), SQL en Databricks y Python para el resultado de referencia.">Power BI in the browser (semantic model, 25 DAX measures, drill-through), SQL on Databricks, Python for the reference result.</dd></div>
+      <div><dt data-en="Goal" data-es="Objetivo">Goal</dt>
+        <dd data-en="Give each table in a governed catalog one readiness answer that a decision-maker can trust and check."
+            data-es="Dar a cada tabla de un catálogo gobernado una respuesta sobre su preparación, en la que quien decide pueda confiar y que pueda comprobar.">Give each table in a governed catalog one readiness answer that a decision-maker can trust and check.</dd></div>
+      <div><dt data-en="What was done" data-es="Qué se hizo">What was done</dt>
+        <dd data-en="A Power BI report on a Databricks catalog: a readiness tier and plain-words reason per table, with drill-through to each check."
+            data-es="Un reporte de Power BI sobre un catálogo de Databricks: un nivel de preparación y su razón por tabla, con detalle hasta cada control.">A Power BI report on a Databricks catalog: a readiness tier and plain-words reason per table, with drill-through to each check.</dd></div>
+      <div><dt data-en="Governance" data-es="Gobernanza">Governance</dt>
+        <dd data-en="The score never overrides the blocking rules: a failing check, a missing group owner or an unclassified column means Tier 3."
+            data-es="El puntaje nunca pasa por encima de las reglas de bloqueo: un control que falla, la falta de un grupo responsable o una columna sin clasificar significan Tier 3.">The score never overrides the blocking rules: a failing check, a missing group owner or an unclassified column means Tier 3.</dd></div>
+      <div><dt data-en="Measurement" data-es="Medición">Measurement</dt>
+        <dd data-en="Every score matches an independent Python reference, 25 of 25, and the measures react to three faults seeded on purpose."
+            data-es="Cada puntaje coincide con una referencia independiente en Python, 25 de 25, y las medidas reaccionan a tres fallas introducidas a propósito.">Every score matches an independent Python reference, 25 of 25, and the measures react to three faults seeded on purpose.</dd></div>
     </dl>
   </section>
 
@@ -331,6 +331,9 @@
     <li data-en="In Power BI: the relationships, 25 DAX measures, the QA page, then the four pages and the drill-through." data-es="En Power BI: las relaciones, 25 medidas DAX, la página de QA y luego las cuatro páginas y el detalle.">In Power BI: the relationships, 25 DAX measures, the QA page, then the four pages and the drill-through.</li>
     <li data-en="Checked every page against the expected values, then exported the measures and compared them with the documented ones." data-es="Se revisó cada página contra los valores esperados, y luego se exportaron las medidas y se compararon con las documentadas.">Checked every page against the expected values, then exported the measures and compared them with the documented ones.</li>
   </ol>
+  <p data-en="It was built with an AI coding agent. The agent drafted the SQL, the reference script and the DAX measures, and checked each Power BI page against the expected values from screenshots. The Power BI work itself was done by hand in the browser, one step at a time, and every number on this page was checked against the project's own files."
+     data-es="Se construyó con un agente de programación de IA. El agente redactó el SQL, el script de referencia y las medidas DAX, y revisó cada página de Power BI contra los valores esperados a partir de capturas de pantalla. El trabajo en Power BI se hizo a mano en el navegador, paso a paso, y cada número de esta página se comprobó contra los archivos del propio proyecto.">
+    It was built with an AI coding agent. The agent drafted the SQL, the reference script and the DAX measures, and checked each Power BI page against the expected values from screenshots. The Power BI work itself was done by hand in the browser, one step at a time, and every number on this page was checked against the project's own files.</p>
   <p data-en="The two measures at the heart of it. The score weights the five signals; the tier applies the blocking rules first, so a high score cannot hide a blocking problem. A third measure, not shown, turns the same rules into the plain-words reason."
      data-es="Las dos medidas centrales. El puntaje pondera las cinco señales; el nivel aplica primero las reglas de bloqueo, así que un puntaje alto no puede ocultar un problema que bloquea. Una tercera medida, que no se muestra, convierte esas mismas reglas en la razón en palabras sencillas.">
     The two measures at the heart of it. The score weights the five signals; the tier applies the blocking rules first, so a high score cannot hide a blocking problem. A third measure, not shown, turns the same rules into the plain-words reason.</p>
