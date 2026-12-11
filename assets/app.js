@@ -71,6 +71,13 @@ const PROJECTS = {
       href: "https://github.com/luispsalas/ai-observability-toolkit"
     },
     {
+      title: "Governance Metrics Dashboard", kind: "tiers",
+      en: "A Power BI report that gives each table in a governed data catalog one readiness tier, with the reason in plain words and the evidence one click away. Checked against an independent reference and against faults seeded on purpose.",
+      es: "Un reporte de Power BI que da a cada tabla de un catálogo de datos gobernado un nivel de preparación, con la razón en palabras sencillas y la evidencia a un clic. Comprobado contra una referencia independiente y contra fallas introducidas a propósito.",
+      tags: ["Power BI", "DAX", "Governance metrics"], status: "live",
+      href: "governance-metrics/"
+    },
+    {
       title: "Autonomous AI Casebook", kind: "timeline",
       en: "Reconstructions of incidents where an AI system's autonomy was central to real harm, built from primary sources.",
       es: "Reconstrucciones de incidentes donde la autonomía de un sistema de IA fue central al daño, basadas en fuentes primarias.",
@@ -275,6 +282,21 @@ const MOTIF = {
         anim("height", `${v};${v2};${v}`, 3.6, timing) + anim("y", `${146-v};${146-v2};${146-v}`, 3.6, timing) + `</rect>`;
     }).join("") +
     `<line x1="28" y1="148" x2="292" y2="148" stroke="${LINE}" stroke-width="2"/>`;
+  },
+
+  /* readiness per table: one row keeps a near-full score yet its tier flips to
+     "needs a person" while a fault is seeded, then returns (the 99.1 / Tier 3 case) */
+  tiers: () => {
+    const dur = 6, kt = `keyTimes="0;.2;.28;.7;.78;1"`;
+    return [0,1,2,3,4].map(i => {
+      const y = 42 + i*22, w = [150,138,146,120,132][i], hit = i === 2;
+      return `<rect x="34" y="${y+3}" width="56" height="8" rx="4" fill="${LINE}"/>` +
+        `<rect x="104" y="${y+3}" width="${w}" height="8" rx="4" fill="${LINE}">` +
+          (hit ? anim("width", `${w};${w};${w-6};${w-6};${w};${w}`, dur, kt) : "") + `</rect>` +
+        `<rect x="262" y="${y}" width="26" height="14" rx="7" fill="currentColor"/>` +
+        (hit ? `<rect x="262" y="${y}" width="26" height="14" rx="7" fill="var(--attention)" opacity="0">` +
+          anim("opacity", "0;0;1;1;0;0", dur, kt) + `</rect>` : "");
+    }).join("");
   },
 
   /* the human / AI share shifting */
