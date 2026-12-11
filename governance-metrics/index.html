@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governance Metrics Dashboard — Luis P. Salas</title>
+<meta name="description" content="A Power BI report that turns a data catalog's governance state into a readiness tier per table, with the evidence one click away, checked against an independent reference and against faults seeded on purpose.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luis P. Salas">
+<meta property="og:title" content="Governance Metrics Dashboard — Luis P. Salas">
+<meta property="og:description" content="A Power BI report that turns a data catalog's governance state into a readiness tier per table, with the evidence one click away, checked against an independent reference and against faults seeded on purpose.">
+<meta property="og:url" content="https://luispsalas.github.io/portfolio/governance-metrics/">
+<meta property="og:image" content="https://luispsalas.github.io/portfolio/assets/og/governance-metrics.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%230969da'/></svg>">
+<link rel="preload" href="../assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=5">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap row">
+    <span class="who"><a href="../" data-en="← Luis P. Salas" data-es="← Luis P. Salas">← Luis P. Salas</a></span>
+    <div class="seg" id="theme" role="group" aria-label="Theme">
+      <button data-theme-choice="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-en="Light" data-es="Claro">Light</span></button>
+      <button data-theme-choice="dark" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-en="Dark" data-es="Oscuro">Dark</span></button>
+    </div>
+    <div class="seg" id="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">EN</button>
+      <button data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+<article class="doc">
+
+  <p class="kicker" data-en="AI Enablement &amp; Governance · Write-up" data-es="Habilitación y Gobernanza de IA · Reseña">AI Enablement &amp; Governance · Write-up</p>
+  <h1>Governance Metrics Dashboard</h1>
+  <p class="lede"
+     data-en="A governed data catalog produces plenty of evidence and very few answers. This Power BI report gives <strong>one answer per table</strong>, a readiness tier with the reason in plain words, and lets anyone follow a failing number down to the exact check behind it."
+     data-es="Un catálogo de datos gobernado produce mucha evidencia y muy pocas respuestas. Este reporte de Power BI da <strong>una respuesta por tabla</strong>, un nivel de preparación con la razón en palabras sencillas, y permite seguir cualquier número que falla hasta el control exacto que lo explica.">
+    A governed data catalog produces plenty of evidence and very few answers. This Power BI report gives <strong>one answer per table</strong>, a readiness tier with the reason in plain words, and lets anyone follow a failing number down to the exact check behind it.</p>
+
+  <ul class="facts">
+    <li class="tag">Power BI · DAX</li>
+    <li class="tag">Databricks Unity Catalog</li>
+    <li class="tag" data-en="Governance metrics" data-es="Métricas de gobernanza">Governance metrics</li>
+    <li class="tag" data-en="Dec 2026" data-es="dic 2026">Dec 2026</li>
+  </ul>
+
+  <section class="glance" aria-labelledby="glance-title">
+    <h2 id="glance-title" data-en="At a glance" data-es="En resumen">At a glance</h2>
+    <dl>
+      <div><dt data-en="What" data-es="Qué">What</dt>
+        <dd data-en="A Power BI report that turns a data catalog's governance state into a readiness tier per table, with the evidence one click away."
+            data-es="Un reporte de Power BI que convierte el estado de gobernanza de un catálogo de datos en un nivel de preparación por tabla, con la evidencia a un clic.">A Power BI report that turns a data catalog's governance state into a readiness tier per table, with the evidence one click away.</dd></div>
+      <div><dt data-en="Built on" data-es="Sobre qué">Built on</dt>
+        <dd data-en="The <a href='https://github.com/luispsalas/governed-data-platform'>Governed Data Platform</a>, a governed Databricks Unity Catalog with synthetic data: 10 tables and views, a 21-check state suite and 11 designed constraints."
+            data-es="La <a href='https://github.com/luispsalas/governed-data-platform'>Governed Data Platform</a>, un Unity Catalog de Databricks gobernado con datos sintéticos: 10 tablas y vistas, una batería de 21 controles de estado y 11 restricciones diseñadas.">The <a href="https://github.com/luispsalas/governed-data-platform">Governed Data Platform</a>, a governed Databricks Unity Catalog with synthetic data: 10 tables and views, a 21-check state suite and 11 designed constraints.</dd></div>
+      <div><dt data-en="Proof" data-es="Prueba">Proof</dt>
+        <dd data-en="Every score in Power BI matches an independent Python reference, 25 of 25, and the measures react to three governance faults seeded on purpose and then reversed."
+            data-es="Cada puntaje en Power BI coincide con una referencia independiente en Python, 25 de 25, y las medidas reaccionan a tres fallas de gobernanza introducidas a propósito y luego revertidas.">Every score in Power BI matches an independent Python reference, 25 of 25, and the measures react to three governance faults seeded on purpose and then reversed.</dd></div>
+      <div><dt data-en="Built with" data-es="Con qué">Built with</dt>
+        <dd data-en="Power BI in the browser (semantic model, 25 DAX measures, drill-through), SQL on Databricks, Python for the reference result."
+            data-es="Power BI en el navegador (modelo semántico, 25 medidas DAX, obtención de detalles), SQL en Databricks y Python para el resultado de referencia.">Power BI in the browser (semantic model, 25 DAX measures, drill-through), SQL on Databricks, Python for the reference result.</dd></div>
+    </dl>
+  </section>
+
+  <h2 data-en="Why it matters" data-es="Por qué importa">Why it matters</h2>
+  <p data-en="A governed catalog records a great deal: classification tags, descriptions, owners, grants, constraints, test results. The people who decide whether a table can feed a report or an AI use case do not read any of that. They want one answer per table, and a way to check the answer when it surprises them."
+     data-es="Un catálogo gobernado registra muchísimo: etiquetas de clasificación, descripciones, responsables, permisos, restricciones, resultados de pruebas. Quienes deciden si una tabla puede alimentar un reporte o un caso de uso de IA no leen nada de eso. Necesitan una respuesta por tabla, y una forma de comprobarla cuando los sorprende.">
+    A governed catalog records a great deal: classification tags, descriptions, owners, grants, constraints, test results. The people who decide whether a table can feed a report or an AI use case do not read any of that. They want one answer per table, and a way to check the answer when it surprises them.</p>
+  <p data-en="This report gives that answer as a tier, says in plain words why the table got it, and keeps the evidence one click away."
+     data-es="Este reporte da esa respuesta como un nivel, explica en palabras sencillas por qué la tabla lo obtuvo y deja la evidencia a un clic.">
+    This report gives that answer as a tier, says in plain words why the table got it, and keeps the evidence one click away.</p>
+
+  <h2 data-en="What it does not do" data-es="Lo que no hace">What it does not do</h2>
+  <ul>
+    <li data-en="<strong>The data is synthetic.</strong> The platform is a demonstration, so the numbers show how the measures behave, not how a real organization is doing."
+        data-es="<strong>Los datos son sintéticos.</strong> La plataforma es una demostración: los números muestran cómo se comportan las medidas, no cómo está una organización real.">
+      <strong>The data is synthetic.</strong> The platform is a demonstration, so the numbers show how the measures behave, not how a real organization is doing.</li>
+    <li data-en="<strong>The seeded snapshots are demonstrations, not history.</strong> Three faults were introduced on purpose to show that the measures react. The report labels every seeded snapshot as seeded."
+        data-es="<strong>Las capturas con fallas son demostraciones, no historia.</strong> Se introdujeron tres fallas a propósito para mostrar que las medidas reaccionan. El reporte marca cada una de esas capturas como sembrada.">
+      <strong>The seeded snapshots are demonstrations, not history.</strong> Three faults were introduced on purpose to show that the measures react. The report labels every seeded snapshot as seeded.</li>
+    <li data-en="<strong>The readiness score is my own construct.</strong> It follows the structure of the AI Observability Toolkit's Trust Tiers, and its weights and thresholds are untested beyond this platform. It is not an industry standard."
+        data-es="<strong>El puntaje de preparación es una construcción propia.</strong> Sigue la estructura de los Trust Tiers del AI Observability Toolkit, y sus pesos y umbrales no se han probado fuera de esta plataforma. No es un estándar de la industria.">
+      <strong>The readiness score is my own construct.</strong> It follows the structure of the AI Observability Toolkit's Trust Tiers, and its weights and thresholds are untested beyond this platform. It is not an industry standard.</li>
+    <li data-en="<strong>A description counts if it exists.</strong> Unity Catalog stores no approver or review date for a comment, so the report measures that a column is described, not that the description is right."
+        data-es="<strong>Una descripción cuenta si existe.</strong> Unity Catalog no guarda quién aprobó un comentario ni cuándo se revisó, así que el reporte mide que una columna esté descrita, no que la descripción sea correcta.">
+      <strong>A description counts if it exists.</strong> Unity Catalog stores no approver or review date for a comment, so the report measures that a column is described, not that the description is right.</li>
+    <li data-en="<strong>The report is shown as screenshots.</strong> It was built on a time-limited Power BI trial, and the live report does not outlast it."
+        data-es="<strong>El reporte se muestra en capturas de pantalla.</strong> Se construyó en una prueba de Power BI con fecha de vencimiento, y el reporte en vivo no sobrevive a esa prueba.">
+      <strong>The report is shown as screenshots.</strong> It was built on a time-limited Power BI trial, and the live report does not outlast it.</li>
+  </ul>
+
+  <h2 data-en="The system in one picture" data-es="El sistema en una imagen">The system in one picture</h2>
+  <figure>
+    <div class="fig-scroll">
+    <svg viewBox="0 0 720 250" role="img" aria-labelledby="sys-t sys-d">
+      <title id="sys-t">From catalog to report</title>
+      <desc id="sys-d">Catalog state and suite results flow from Databricks Unity Catalog through SQL exports and an Excel workbook into a Power BI semantic model with 25 DAX measures and four report pages. A Python script computes the same scores independently, and a QA page compares the two.</desc>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker>
+        <marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head acc" d="M0,0 L10,5 L0,10 z"/></marker>
+      </defs>
+      <rect class="dg-box" x="10" y="30" width="150" height="80" rx="6"/>
+      <text class="dg-t" x="85" y="64" text-anchor="middle">Unity Catalog</text>
+      <text class="dg-m" x="85" y="84" text-anchor="middle" data-en="tags, owners, checks" data-es="metadatos y controles">tags, owners, checks</text>
+      <path class="dg-line" d="M160,70 L192,70" marker-end="url(#ah)"/>
+
+      <rect class="dg-box" x="196" y="30" width="150" height="80" rx="6"/>
+      <text class="dg-t" x="271" y="64" text-anchor="middle" data-en="SQL exports" data-es="Exportaciones SQL">SQL exports</text>
+      <text class="dg-m" x="271" y="84" text-anchor="middle" data-en="five snapshots" data-es="cinco capturas">five snapshots</text>
+      <path class="dg-line" d="M346,70 L378,70" marker-end="url(#ah)"/>
+
+      <rect class="dg-box" x="382" y="30" width="130" height="80" rx="6"/>
+      <text class="dg-t" x="447" y="64" text-anchor="middle" data-en="Workbook" data-es="Libro Excel">Workbook</text>
+      <text class="dg-m" x="447" y="84" text-anchor="middle" data-en="9 tables" data-es="9 tablas">9 tables</text>
+      <path class="dg-line" d="M512,70 L544,70" marker-end="url(#ah)"/>
+
+      <rect class="dg-acc" x="548" y="30" width="162" height="80" rx="6"/>
+      <text class="dg-t" x="629" y="58" text-anchor="middle">Power BI</text>
+      <text class="dg-m" x="629" y="78" text-anchor="middle" data-en="25 DAX measures" data-es="25 medidas DAX">25 DAX measures</text>
+      <text class="dg-m" x="629" y="96" text-anchor="middle" data-en="4 pages + detail" data-es="4 páginas + detalle">4 pages + detail</text>
+
+      <path class="dg-line dg-dash" d="M271,110 L271,180" marker-end="url(#ah)"/>
+      <rect class="dg-box" x="196" y="184" width="200" height="56" rx="6"/>
+      <text class="dg-t" x="296" y="208" text-anchor="middle">readiness.py</text>
+      <text class="dg-m" x="296" y="227" text-anchor="middle" data-en="the reference result" data-es="el resultado de referencia">the reference result</text>
+
+      <path class="dg-line dg-accline" d="M396,212 L629,212 L629,114" marker-end="url(#aha)"/>
+      <text class="dg-m" x="512" y="204" text-anchor="middle" data-en="QA page: 25 of 25 match" data-es="Página de QA: 25 de 25 coinciden">QA page: 25 of 25 match</text>
+    </svg>
+    </div>
+    <figcaption data-en="The same exports feed two calculations, one in Power BI and one in Python. The report was trusted only after the two agreed on every table and snapshot."
+                data-es="Las mismas exportaciones alimentan dos cálculos, uno en Power BI y otro en Python. El reporte se dio por bueno solo cuando ambos coincidieron en cada tabla y cada captura.">
+      The same exports feed two calculations, one in Power BI and one in Python. The report was trusted only after the two agreed on every table and snapshot.</figcaption>
+  </figure>
+
+  <h2 data-en="Readiness in one rule" data-es="La preparación en una regla">Readiness in one rule</h2>
+  <p data-en="Each table in scope gets five signals, weighted into a score out of 100."
+     data-es="Cada tabla dentro del alcance recibe cinco señales, ponderadas en un puntaje sobre 100.">
+    Each table in scope gets five signals, weighted into a score out of 100.</p>
+  <div class="table-wrap"><table>
+    <thead><tr>
+      <th data-en="Signal" data-es="Señal">Signal</th>
+      <th data-en="Weight" data-es="Peso">Weight</th>
+      <th data-en="What it measures" data-es="Qué mide">What it measures</th>
+    </tr></thead>
+    <tbody>
+      <tr><td data-en="<strong>Quality</strong>" data-es="<strong>Calidad</strong>"><strong>Quality</strong></td><td>45</td>
+          <td data-en="Suite checks and designed constraints that pass" data-es="Controles de la batería y restricciones diseñadas que se cumplen">Suite checks and designed constraints that pass</td></tr>
+      <tr><td data-en="<strong>Classification</strong>" data-es="<strong>Clasificación</strong>"><strong>Classification</strong></td><td>15</td>
+          <td data-en="Columns with a classification tag" data-es="Columnas con etiqueta de clasificación">Columns with a classification tag</td></tr>
+      <tr><td data-en="<strong>Definitions</strong>" data-es="<strong>Definiciones</strong>"><strong>Definitions</strong></td><td>15</td>
+          <td data-en="Columns with a description" data-es="Columnas con descripción">Columns with a description</td></tr>
+      <tr><td data-en="<strong>Ownership</strong>" data-es="<strong>Responsable</strong>"><strong>Ownership</strong></td><td>15</td>
+          <td data-en="Owned by the data owners' group, or the one named exception" data-es="Pertenece al grupo de responsables de datos, o es la única excepción declarada">Owned by the data owners' group, or the one named exception</td></tr>
+      <tr><td data-en="<strong>Lineage</strong>" data-es="<strong>Linaje</strong>"><strong>Lineage</strong></td><td>10</td>
+          <td data-en="Upstream sources recorded" data-es="Fuentes de origen registradas">Upstream sources recorded</td></tr>
+    </tbody>
+  </table></div>
+  <p data-en="<strong>The score alone never decides the tier.</strong> A failing check, a missing group owner or an unclassified column puts a table in Tier 3, whatever its score. Tier 1 needs 90 or more with every column described and lineage known. Everything else is Tier 2."
+     data-es="<strong>El puntaje por sí solo nunca decide el nivel.</strong> Un control que falla, la falta de un grupo responsable o una columna sin clasificar llevan la tabla a Tier 3, sea cual sea su puntaje. Tier 1 exige 90 o más, con todas las columnas descritas y el linaje conocido. Todo lo demás es Tier 2.">
+    <strong>The score alone never decides the tier.</strong> A failing check, a missing group owner or an unclassified column puts a table in Tier 3, whatever its score. Tier 1 needs 90 or more with every column described and lineage known. Everything else is Tier 2.</p>
+
+  <h2 data-en="The report" data-es="El reporte">The report</h2>
+  <p data-en="Four pages and a drill-through page. Each page has a single-select snapshot slicer, so no number ever mixes two snapshots. Select any image to open it at full size."
+     data-es="Cuatro páginas y una página de detalle. Cada página tiene un segmentador de selección única por captura, así que ningún número mezcla dos capturas. Selecciona cualquier imagen para abrirla en tamaño completo.">
+    Four pages and a drill-through page. Each page has a single-select snapshot slicer, so no number ever mixes two snapshots. Select any image to open it at full size.</p>
+
+  <figure class="shot">
+    <a href="overview-t3.webp"><img src="overview-t3.webp" width="1512" height="982" loading="lazy"
+      alt="Overview page at snapshot t3, with three seeds in place: a table of five tables with readiness score, tier and reason. revenue_by_region_month is Tier 3 at 85, customer_segment_profile Tier 2 at 97.9, silver.customers Tier 3 at 99.1, and two tables Tier 1. Cards below read classification coverage 99.1%, control pass rate 85.0%, constraint presence 90.9% and controls failing A2, B1, B2."></a>
+    <figcaption data-en="<strong>Overview</strong>, at the third seeded snapshot: tier, score and reason for each table, and four catalog-wide numbers."
+       data-es="<strong>Resumen</strong>, en la tercera captura con fallas: nivel, puntaje y razón de cada tabla, y cuatro números de todo el catálogo.">
+      <strong>Overview</strong>, at the third seeded snapshot: tier, score and reason for each table, and four catalog-wide numbers.</figcaption>
+  </figure>
+  <p data-en="With no faults in place, the same page shows every table in Tier 1 (<a href='overview-t0.webp'>clean snapshot</a>)."
+     data-es="Sin fallas, la misma página muestra todas las tablas en Tier 1 (<a href='overview-t0.webp'>captura limpia</a>).">
+    With no faults in place, the same page shows every table in Tier 1 (<a href="overview-t0.webp">clean snapshot</a>).</p>
+
+  <figure class="shot">
+    <a href="coverage-t3.webp"><img src="coverage-t3.webp" width="1626" height="1134" loading="lazy"
+      alt="Coverage page: a line chart of classification and description coverage across the five snapshots, dipping from 100% to 99.1% at different snapshots and returning at t4, and bars per table for t3 showing customer_segment_profile's description at 85.7% and silver.customers' classification at 94.1%."></a>
+    <figcaption data-en="<strong>Coverage</strong>: each seed dips its own metric at its own snapshot. The trend axis starts at 98%, and the page says so."
+       data-es="<strong>Cobertura</strong>: cada falla baja su propia métrica en su propia captura. El eje de la tendencia empieza en 98%, y la página lo indica.">
+      <strong>Coverage</strong>: each seed dips its own metric at its own snapshot. The trend axis starts at 98%, and the page says so.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <a href="ownership-t0.webp"><img src="ownership-t0.webp" width="1426" height="1028" loading="lazy"
+      alt="Ownership page: ten tables owned by commerce_data_owners except governance.audit_log, owned by an individual user and highlighted as the named exception. Owner assignment reads 100.0%."></a>
+    <figcaption data-en="<strong>Ownership</strong>: one table is owned by an individual on purpose, because moving it breaks the audit view. It counts as compliant and is highlighted, not hidden."
+       data-es="<strong>Responsables</strong>: una tabla pertenece a una persona a propósito, porque cambiarla rompe la vista de auditoría. Cuenta como conforme y se resalta en lugar de ocultarse.">
+      <strong>Ownership</strong>: one table is owned by an individual on purpose, because moving it breaks the audit view. It counts as compliant and is highlighted, not hidden.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <a href="quality-t3.webp"><img src="quality-t3.webp" width="1388" height="1164" loading="lazy"
+      alt="Quality page at t3: suite checks passing by section (Classification and tags at 60%), a constraints table with revenue_non_negative in red, quarantined rows by reason, and the k-anonymity smallest groups of 5, 5 and 129."></a>
+    <figcaption data-en="<strong>Quality</strong>: suite checks by section, the designed constraints, quarantined rows by reason and the k-anonymity margin."
+       data-es="<strong>Calidad</strong>: controles de la batería por sección, las restricciones diseñadas, las filas en cuarentena por motivo y el margen de k-anonimato.">
+      <strong>Quality</strong>: suite checks by section, the designed constraints, quarantined rows by reason and the k-anonymity margin.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <a href="control-detail.webp"><img src="control-detail.webp" width="1324" height="512" loading="lazy"
+      alt="Control detail page for the Classification and tags section at t3 SEEDED: checks B1 to B5 with expected and actual values; B1 and B2 fail with expected 0 and actual 1."></a>
+    <figcaption data-en="<strong>Control detail</strong>, reached by right-clicking a section on the Quality page: each check's expected and actual value."
+       data-es="<strong>Detalle de controles</strong>, al que se llega con clic derecho sobre una sección de la página de Calidad: el valor esperado y el real de cada control.">
+      <strong>Control detail</strong>, reached by right-clicking a section on the Quality page: each check's expected and actual value.</figcaption>
+  </figure>
+
+  <h2 data-en="Proving the numbers are real" data-es="Demostrar que los números son reales">Proving the numbers are real</h2>
+  <p data-en="Two tests, both run before any report page was built."
+     data-es="Dos pruebas, ambas antes de construir cualquier página del reporte.">
+    Two tests, both run before any report page was built.</p>
+  <p data-en="<strong>An independent reference.</strong> A Python script computes every table's score, tier and reason from the same exports. A QA page in Power BI compares the two for every table and snapshot: <strong>25 of 25 match</strong>. Before that, the DAX logic was mirrored in Python and two deliberately broken formulas each failed the comparison, so the check is known to catch a wrong formula."
+     data-es="<strong>Una referencia independiente.</strong> Un script de Python calcula el puntaje, el nivel y la razón de cada tabla a partir de las mismas exportaciones. Una página de QA en Power BI compara ambos resultados para cada tabla y cada captura: <strong>25 de 25 coinciden</strong>. Antes, la lógica DAX se replicó en Python y dos fórmulas rotas a propósito fallaron la comparación, así que se sabe que la prueba detecta una fórmula equivocada.">
+    <strong>An independent reference.</strong> A Python script computes every table's score, tier and reason from the same exports. A QA page in Power BI compares the two for every table and snapshot: <strong>25 of 25 match</strong>. Before that, the DAX logic was mirrored in Python and two deliberately broken formulas each failed the comparison, so the check is known to catch a wrong formula.</p>
+  <figure class="shot">
+    <a href="qa-matrix.webp"><img src="qa-matrix.webp" width="2000" height="358" loading="lazy"
+      alt="QA matrix: five tables by five snapshots, every cell reading match."></a>
+    <figcaption data-en="The QA page: every table at every snapshot matches the reference."
+       data-es="La página de QA: cada tabla en cada captura coincide con la referencia.">
+      The QA page: every table at every snapshot matches the reference.</figcaption>
+  </figure>
+  <p data-en="<strong>Seeded faults.</strong> Five snapshots of the live catalog, adding one fault at a time and then reversing them all."
+     data-es="<strong>Fallas sembradas.</strong> Cinco capturas del catálogo en vivo, agregando una falla a la vez y luego revirtiéndolas todas.">
+    <strong>Seeded faults.</strong> Five snapshots of the live catalog, adding one fault at a time and then reversing them all.</p>
+  <div class="table-wrap"><table>
+    <thead><tr>
+      <th data-en="Snapshot" data-es="Captura">Snapshot</th>
+      <th data-en="Fault in place" data-es="Falla presente">Fault in place</th>
+      <th data-en="What the report showed" data-es="Lo que mostró el reporte">What the report showed</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>t0</td><td data-en="none" data-es="ninguna">none</td>
+          <td data-en="Every table Tier 1" data-es="Todas las tablas en Tier 1">Every table Tier 1</td></tr>
+      <tr><td>t1</td><td data-en="A column description removed" data-es="Se quita la descripción de una columna">A column description removed</td>
+          <td data-en="customer_segment_profile drops to <strong>Tier 2</strong> (97.9)" data-es="customer_segment_profile baja a <strong>Tier 2</strong> (97.9)">customer_segment_profile drops to <strong>Tier 2</strong> (97.9)</td></tr>
+      <tr><td>t2</td><td data-en="Plus a classification tag removed" data-es="Además, se quita una etiqueta de clasificación">Plus a classification tag removed</td>
+          <td data-en="silver.customers goes to <strong>Tier 3 at 99.1</strong>: a near-perfect score, blocked by one unclassified column" data-es="silver.customers pasa a <strong>Tier 3 con 99.1</strong>: un puntaje casi perfecto, bloqueado por una sola columna sin clasificar">silver.customers goes to <strong>Tier 3 at 99.1</strong>: a near-perfect score, blocked by one unclassified column</td></tr>
+      <tr><td>t3</td><td data-en="Plus a constraint dropped" data-es="Además, se elimina una restricción">Plus a constraint dropped</td>
+          <td data-en="revenue_by_region_month goes to <strong>Tier 3</strong> (85): 1 of 3 checks failing" data-es="revenue_by_region_month pasa a <strong>Tier 3</strong> (85): falla 1 de 3 controles">revenue_by_region_month goes to <strong>Tier 3</strong> (85): 1 of 3 checks failing</td></tr>
+      <tr><td>t4</td><td data-en="All reversed" data-es="Todo revertido">All reversed</td>
+          <td data-en="Identical to t0" data-es="Idéntica a t0">Identical to t0</td></tr>
+    </tbody>
+  </table></div>
+  <p data-en="The t2 row is the point of the design. A table can score 99.1 and still not be ready."
+     data-es="La fila t2 es el punto central del diseño. Una tabla puede obtener 99.1 y aun así no estar lista.">
+    The t2 row is the point of the design. A table can score 99.1 and still not be ready.</p>
+
+  <h2 data-en="What the build surfaced" data-es="Lo que reveló la construcción">What the build surfaced</h2>
+  <ul>
+    <li data-en="<strong>A real finding, kept on record.</strong> One check fails in every snapshot: an extra schema, <code>agent_lab</code>, outside the published design. It was not seeded. It is drift, and the report shows it as drift instead of tuning it away."
+        data-es="<strong>Un hallazgo real, que se mantiene a la vista.</strong> Un control falla en todas las capturas: un esquema adicional, <code>agent_lab</code>, fuera del diseño publicado. No fue sembrado. Es una desviación, y el reporte la muestra como tal en lugar de ajustarla para que desaparezca.">
+      <strong>A real finding, kept on record.</strong> One check fails in every snapshot: an extra schema, <code>agent_lab</code>, outside the published design. It was not seeded. It is drift, and the report shows it as drift instead of tuning it away.</li>
+    <li data-en="<strong>A stale download, caught.</strong> The last snapshot's first suite file turned out to be the previous run's. The comparison against t0 caught it, and the ingest now checks the suite's counts against the same run's catalog counts before it accepts a file."
+        data-es="<strong>Una descarga vieja, detectada.</strong> El primer archivo de la batería en la última captura resultó ser el de la ejecución anterior. La comparación con t0 lo detectó, y ahora la carga compara los conteos de la batería con los conteos del catálogo de la misma ejecución antes de aceptar un archivo.">
+      <strong>A stale download, caught.</strong> The last snapshot's first suite file turned out to be the previous run's. The comparison against t0 caught it, and the ingest now checks the suite's counts against the same run's catalog counts before it accepts a file.</li>
+    <li data-en="<strong>A blind spot in the first scoring script.</strong> Dropping a constraint left the quality signal unchanged, because the constraint simply dropped out of the count. A missing or weakened constraint now counts as a failing check."
+        data-es="<strong>Un punto ciego en el primer script de puntaje.</strong> Eliminar una restricción no cambiaba la señal de calidad, porque la restricción simplemente salía del conteo. Ahora una restricción ausente o debilitada cuenta como un control que falla.">
+      <strong>A blind spot in the first scoring script.</strong> Dropping a constraint left the quality signal unchanged, because the constraint simply dropped out of the count. A missing or weakened constraint now counts as a failing check.</li>
+  </ul>
+
+  <h2 data-en="Design choices" data-es="Decisiones de diseño">Design choices</h2>
+  <p data-en="Each choice, the alternative set aside, and why."
+     data-es="Cada decisión, la alternativa descartada y la razón.">
+    Each choice, the alternative set aside, and why.</p>
+  <div class="table-wrap"><table>
+    <thead><tr>
+      <th data-en="Choice" data-es="Decisión">Choice</th>
+      <th data-en="Set aside" data-es="Descartado">Set aside</th>
+      <th data-en="Why" data-es="Por qué">Why</th>
+    </tr></thead>
+    <tbody>
+      <tr><td data-en="<strong>Blocking rules decide Tier 3, not the score</strong>" data-es="<strong>Las reglas de bloqueo deciden Tier 3, no el puntaje</strong>"><strong>Blocking rules decide Tier 3, not the score</strong></td>
+          <td class="muted" data-en="A score threshold only" data-es="Solo un umbral de puntaje">A score threshold only</td>
+          <td data-en="On a platform where tags drive masking, an unclassified column is an unmasked column. No average should hide it." data-es="En una plataforma donde las etiquetas controlan el enmascaramiento, una columna sin clasificar es una columna sin enmascarar. Ningún promedio debería ocultarlo.">On a platform where tags drive masking, an unclassified column is an unmasked column. No average should hide it.</td></tr>
+      <tr><td data-en="<strong>Freshness left out, its weight redistributed</strong>" data-es="<strong>Frescura excluida y su peso redistribuido</strong>"><strong>Freshness left out, its weight redistributed</strong></td>
+          <td class="muted" data-en="Keeping freshness and marking it Unrated" data-es="Mantener la frescura y marcarla como sin calificar">Keeping freshness and marking it Unrated</td>
+          <td data-en="The data was loaded once. Every table would be stale, so every table would be Unrated." data-es="Los datos se cargaron una sola vez. Todas las tablas estarían desactualizadas y, por lo tanto, todas quedarían sin calificar.">The data was loaded once. Every table would be stale, so every table would be Unrated.</td></tr>
+      <tr><td data-en="<strong>Catalog-wide controls are not spread over tables</strong>" data-es="<strong>Los controles de todo el catálogo no se reparten entre tablas</strong>"><strong>Catalog-wide controls are not spread over tables</strong></td>
+          <td class="muted" data-en="Lowering every table for catalog drift" data-es="Bajar todas las tablas por una desviación del catálogo">Lowering every table for catalog drift</td>
+          <td data-en="It would hide which tables are actually at fault." data-es="Ocultaría cuáles tablas tienen realmente el problema.">It would hide which tables are actually at fault.</td></tr>
+      <tr><td data-en="<strong>Two checks gate the whole run</strong>" data-es="<strong>Dos controles habilitan toda la ejecución</strong>"><strong>Two checks gate the whole run</strong></td>
+          <td class="muted" data-en="Scoring whatever came back" data-es="Puntuar lo que haya llegado">Scoring whatever came back</td>
+          <td data-en="A run that could not see the catalog would otherwise score as perfect." data-es="De lo contrario, una ejecución que no pudo ver el catálogo obtendría un puntaje perfecto.">A run that could not see the catalog would otherwise score as perfect.</td></tr>
+      <tr><td data-en="<strong>A k-anonymity margin of 0 is a watch note</strong>" data-es="<strong>Un margen de k-anonimato de 0 es una alerta de seguimiento</strong>"><strong>A k-anonymity margin of 0 is a watch note</strong></td>
+          <td class="muted" data-en="Downgrading the table" data-es="Bajar el nivel de la tabla">Downgrading the table</td>
+          <td data-en="A constraint already blocks groups below 5. A margin of 0 is a risk to availability, not a reason to distrust the table." data-es="Una restricción ya impide grupos menores a 5. Un margen de 0 es un riesgo para la disponibilidad, no una razón para desconfiar de la tabla.">A constraint already blocks groups below 5. A margin of 0 is a risk to availability, not a reason to distrust the table.</td></tr>
+      <tr><td data-en="<strong>Metadata faults only</strong>" data-es="<strong>Solo fallas de metadatos</strong>"><strong>Metadata faults only</strong></td>
+          <td class="muted" data-en="Seeding bad rows" data-es="Sembrar filas incorrectas">Seeding bad rows</td>
+          <td data-en="A metadata fault takes one statement each way. Bad rows need a pipeline re-run to reverse." data-es="Una falla de metadatos se introduce y se revierte con una sola instrucción. Las filas incorrectas requieren volver a ejecutar el pipeline.">A metadata fault takes one statement each way. Bad rows need a pipeline re-run to reverse.</td></tr>
+      <tr><td data-en="<strong>No fault touches masking or k-anonymity</strong>" data-es="<strong>Ninguna falla toca el enmascaramiento ni el k-anonimato</strong>"><strong>No fault touches masking or k-anonymity</strong></td>
+          <td class="muted" data-en="Exercising every control" data-es="Ejercitar todos los controles">Exercising every control</td>
+          <td data-en="Seeding them would expose data or publish a small group, the very harm those controls prevent." data-es="Sembrarlas expondría datos o publicaría un grupo pequeño, justo el daño que esos controles evitan.">Seeding them would expose data or publish a small group, the very harm those controls prevent.</td></tr>
+      <tr><td data-en="<strong>The named ownership exception is shown</strong>" data-es="<strong>La excepción de responsable se muestra</strong>"><strong>The named ownership exception is shown</strong></td>
+          <td class="muted" data-en="Counting it silently as compliant" data-es="Contarla como conforme sin decirlo">Counting it silently as compliant</td>
+          <td data-en="It is compliant by design, and a reader should see that it exists and why." data-es="Es conforme por diseño, y quien lee el reporte debe ver que existe y por qué.">It is compliant by design, and a reader should see that it exists and why.</td></tr>
+      <tr><td data-en="<strong>QA page before any report page</strong>" data-es="<strong>Página de QA antes que cualquier página del reporte</strong>"><strong>QA page before any report page</strong></td>
+          <td class="muted" data-en="Building the pages first" data-es="Construir primero las páginas">Building the pages first</td>
+          <td data-en="Every later page rests on the measures matching the reference." data-es="Todas las páginas posteriores dependen de que las medidas coincidan con la referencia.">Every later page rests on the measures matching the reference.</td></tr>
+      <tr><td data-en="<strong>The trend chart ignores the snapshot slicer</strong>" data-es="<strong>El gráfico de tendencia ignora el segmentador de capturas</strong>"><strong>The trend chart ignores the snapshot slicer</strong></td>
+          <td class="muted" data-en="One snapshot everywhere" data-es="Una sola captura en todas partes">One snapshot everywhere</td>
+          <td data-en="A trend needs all five points. Every other visual shows one snapshot." data-es="Una tendencia necesita los cinco puntos. Todos los demás elementos muestran una sola captura.">A trend needs all five points. Every other visual shows one snapshot.</td></tr>
+      <tr><td data-en="<strong>Trend axis starts at 98%, with a note saying so</strong>" data-es="<strong>El eje de la tendencia empieza en 98%, con una nota que lo dice</strong>"><strong>Trend axis starts at 98%, with a note saying so</strong></td>
+          <td class="muted" data-en="A 0 to 100 axis" data-es="Un eje de 0 a 100">A 0 to 100 axis</td>
+          <td data-en="A one-column gap is invisible on a full axis. The note keeps the zoom honest." data-es="La falta de una sola columna no se ve en un eje completo. La nota mantiene honesto el acercamiento.">A one-column gap is invisible on a full axis. The note keeps the zoom honest.</td></tr>
+      <tr><td data-en="<strong>Drill-through by section</strong>" data-es="<strong>Detalle por sección</strong>"><strong>Drill-through by section</strong></td>
+          <td class="muted" data-en="Drill-through by single check" data-es="Detalle por control individual">Drill-through by single check</td>
+          <td data-en="The chart shows sections, so a section is what a reader can right-click." data-es="El gráfico muestra secciones, así que una sección es lo que se puede seleccionar con clic derecho.">The chart shows sections, so a section is what a reader can right-click.</td></tr>
+      <tr><td data-en="<strong>Power BI in the browser, on a trial</strong>" data-es="<strong>Power BI en el navegador, en una prueba</strong>"><strong>Power BI in the browser, on a trial</strong></td>
+          <td class="muted" data-en="Power BI Desktop in a Windows virtual machine" data-es="Power BI Desktop en una máquina virtual con Windows">Power BI Desktop in a Windows virtual machine</td>
+          <td data-en="Desktop runs only on Windows, and the Mac had too little free disk for a virtual machine." data-es="Desktop solo funciona en Windows, y la Mac no tenía suficiente espacio libre en disco para una máquina virtual.">Desktop runs only on Windows, and the Mac had too little free disk for a virtual machine.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 data-en="How it was built" data-es="Cómo se construyó">How it was built</h2>
+  <ol>
+    <li data-en="Defined eight metrics and a visibility gate, each with a target and a source query." data-es="Se definieron ocho métricas y un control de visibilidad, cada uno con una meta y una consulta de origen.">Defined eight metrics and a visibility gate, each with a target and a source query.</li>
+    <li data-en="Exported the catalog state and the suite results from Databricks." data-es="Se exportaron el estado del catálogo y los resultados de la batería desde Databricks.">Exported the catalog state and the suite results from Databricks.</li>
+    <li data-en="Designed the readiness score and wrote the reference script." data-es="Se diseñó el puntaje de preparación y se escribió el script de referencia.">Designed the readiness score and wrote the reference script.</li>
+    <li data-en="Ran five snapshots, seeding and reversing three faults, and compared each with the one before." data-es="Se tomaron cinco capturas, sembrando y revirtiendo tres fallas, y se comparó cada una con la anterior.">Ran five snapshots, seeding and reversing three faults, and compared each with the one before.</li>
+    <li data-en="Built a nine-table workbook from the snapshots, with no personal data in it." data-es="Se armó un libro de nueve tablas a partir de las capturas, sin ningún dato personal.">Built a nine-table workbook from the snapshots, with no personal data in it.</li>
+    <li data-en="In Power BI: the relationships, 25 DAX measures, the QA page, then the four pages and the drill-through." data-es="En Power BI: las relaciones, 25 medidas DAX, la página de QA y luego las cuatro páginas y el detalle.">In Power BI: the relationships, 25 DAX measures, the QA page, then the four pages and the drill-through.</li>
+    <li data-en="Checked every page against the expected values, then exported the measures and compared them with the documented ones." data-es="Se revisó cada página contra los valores esperados, y luego se exportaron las medidas y se compararon con las documentadas.">Checked every page against the expected values, then exported the measures and compared them with the documented ones.</li>
+  </ol>
+  <p data-en="The two measures at the heart of it. The score weights the five signals; the tier applies the blocking rules first, so a high score cannot hide a blocking problem. A third measure, not shown, turns the same rules into the plain-words reason."
+     data-es="Las dos medidas centrales. El puntaje pondera las cinco señales; el nivel aplica primero las reglas de bloqueo, así que un puntaje alto no puede ocultar un problema que bloquea. Una tercera medida, que no se muestra, convierte esas mismas reglas en la razón en palabras sencillas.">
+    The two measures at the heart of it. The score weights the five signals; the tier applies the blocking rules first, so a high score cannot hide a blocking problem. A third measure, not shown, turns the same rules into the plain-words reason.</p>
+<pre><code>Readiness score =
+IF (
+    HASONEVALUE ( 'Snapshots'[snapshot] ) &amp;&amp; SELECTEDVALUE ( 'Catalog'[in_readiness_scope] ) = 1,
+    ROUND (
+        LOOKUPVALUE ( 'Weights'[weight], 'Weights'[signal], "quality" )        * [Quality signal]
+      + LOOKUPVALUE ( 'Weights'[weight], 'Weights'[signal], "classification" ) * [Classification signal]
+      + LOOKUPVALUE ( 'Weights'[weight], 'Weights'[signal], "definitions" )    * [Definitions signal]
+      + LOOKUPVALUE ( 'Weights'[weight], 'Weights'[signal], "ownership" )      * [Ownership signal]
+      + LOOKUPVALUE ( 'Weights'[weight], 'Weights'[signal], "lineage" )        * [Lineage signal],
+        1 ) )
+
+Readiness tier =
+VAR score = [Readiness score]
+VAR blocking = [Quality signal] &lt; 1 || [Ownership signal] &lt; 1 || [Classification signal] &lt; 1
+VAR short    = [Definitions signal] &lt; 1 || [Lineage signal] &lt; 1
+RETURN
+    SWITCH ( TRUE (),
+        ISBLANK ( score ), BLANK (),
+        [Run gated] = 0, "Unrated",          <span class="c">-- the run could not see the catalog</span>
+        blocking || score &lt; 70, "Tier 3",
+        score &gt;= 90 &amp;&amp; NOT short, "Tier 1",
+        "Tier 2" )</code></pre>
+
+  <div class="callout">
+    <span class="mark" aria-hidden="true">!</span>
+    <p data-en="<strong>A write-up, not a repository.</strong> The platform's SQL is public in the <a href='https://github.com/luispsalas/governed-data-platform'>Governed Data Platform</a> repository. This project's working files stay private, because some early exports carry account details. This page summarizes the approach, the proof and the choices."
+       data-es="<strong>Una reseña, no un repositorio.</strong> El SQL de la plataforma es público en el repositorio de la <a href='https://github.com/luispsalas/governed-data-platform'>Governed Data Platform</a>. Los archivos de trabajo de este proyecto son privados, porque algunas exportaciones iniciales contienen datos de la cuenta. Esta página resume el enfoque, la prueba y las decisiones.">
+      <strong>A write-up, not a repository.</strong> The platform's SQL is public in the <a href="https://github.com/luispsalas/governed-data-platform">Governed Data Platform</a> repository. This project's working files stay private, because some early exports carry account details. This page summarizes the approach, the proof and the choices.</p>
+  </div>
+
+  <a class="back" href="../" data-en="← All projects" data-es="← Todos los proyectos">← All projects</a>
+
+</article>
+</main>
+
+<script src="../assets/page.js?v=2"></script>
+</body>
+</html>
